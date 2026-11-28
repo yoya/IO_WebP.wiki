@@ -40,6 +40,7 @@ composer でも、PHP の include_path に置いても動きます。PHP 5.4 以
 | [設計](https://github.com/yoya/IO_WebP/wiki/Design) | クラス、FileHeader と ChunkList のキー、チャンクの読み方、既知の制限 |
 | [利用方](https://github.com/yoya/IO_WebP/wiki/Usage) | チャンクの一覧・画像の大きさを読むコード例、webpdump.php |
 | [機能](https://github.com/yoya/IO_WebP/wiki/API) | プロパティとメソッドの一覧 |
+| [WebP 形式](https://github.com/yoya/IO_WebP/wiki/Format) | WebP の構造の解説 (入門から実務まで、図付き) |
 
 # テスト
 

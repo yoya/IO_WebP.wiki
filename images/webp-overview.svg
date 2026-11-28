@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 380" width="780" height="380" font-family="sans-serif" font-size="12">
+  <rect width="780" height="380" fill="#fff"/>
+  <text x="20" y="26" font-size="15" font-weight="bold" fill="#222">WebP ファイルの 3 つの形 (どれも RIFF の入れ物)</text>
+  <text x="20" y="58" fill="#222" font-weight="bold">① 単純 (非可逆)  lossy.webp, 68 バイト</text>
+  <g stroke="#333">
+    <rect x="20" y="66" width="200" height="40" fill="#e8e8e8"/>
+    <rect x="220" y="66" width="440" height="40" fill="#ffe2b8"/>
+  </g>
+  <g fill="#222" text-anchor="middle">
+    <text x="120" y="91">RIFF, 大きさ, WEBP</text>
+    <text x="440" y="91">VP8␣ チャンク (VP8 の画像データ)</text>
+  </g>
+  <g fill="#666" font-size="11" text-anchor="middle"><text x="20" y="120">0</text><text x="220" y="120">12</text><text x="660" y="120">68</text></g>
+  <text x="20" y="148" fill="#222" font-weight="bold">② 単純 (可逆)  lossless.webp, 36 バイト</text>
+  <g stroke="#333">
+    <rect x="20" y="156" width="200" height="40" fill="#e8e8e8"/>
+    <rect x="220" y="156" width="300" height="40" fill="#d6f0d0"/>
+  </g>
+  <g fill="#222" text-anchor="middle">
+    <text x="120" y="181">RIFF, 大きさ, WEBP</text>
+    <text x="370" y="181">VP8L チャンク (可逆の画像データ)</text>
+  </g>
+  <g fill="#666" font-size="11" text-anchor="middle"><text x="20" y="210">0</text><text x="220" y="210">12</text><text x="520" y="210">36</text></g>
+  <text x="20" y="238" fill="#222" font-weight="bold">③ 拡張 (アルファ付き)  alpha.webp, 102 バイト</text>
+  <g stroke="#333">
+    <rect x="20" y="246" width="200" height="40" fill="#e8e8e8"/>
+    <rect x="220" y="246" width="120" height="40" fill="#cfe3ff"/>
+    <rect x="340" y="246" width="120" height="40" fill="#eadcff"/>
+    <rect x="460" y="246" width="300" height="40" fill="#ffe2b8"/>
+  </g>
+  <g fill="#222" text-anchor="middle">
+    <text x="120" y="271">RIFF, 大きさ, WEBP</text>
+    <text x="280" y="271">VP8X (フラグ)</text>
+    <text x="400" y="271">ALPH (アルファ)</text>
+    <text x="610" y="271">VP8␣ (色)</text>
+  </g>
+  <g fill="#666" font-size="11" text-anchor="middle"><text x="20" y="300">0</text><text x="220" y="300">12</text><text x="340" y="300">30</text><text x="460" y="300">48</text><text x="760" y="300">102</text></g>
+  <g font-size="12" fill="#333">
+    <text x="20" y="330">拡張の形では、VP8X の後に ICCP, ANIM, ANMF (アニメーションのコマ), ALPH, VP8 / VP8L, EXIF, XMP などが続く</text>
+    <text x="20" y="352">チャンクは「4 文字の種類 + 4 バイトの大きさ + 中身」。大きさが奇数なら 0 を 1 バイト足す</text>
+    <text x="20" y="372">␣ は空白 (0x20)。VP8 の種類は 'V' 'P' '8' ' ' の 4 文字</text>
+  </g>
+</svg>
