@@ -89,3 +89,67 @@ Header:VP8L TagSize:209
 ```
 
 `-f` が無いか、ファイルが読めないときは、使い方を表示して終了コード 1 で終わります。
+
+`-h` を付けると、RIFF ヘッダと各チャンク (チャンクヘッダ・中身・パディング) の元のバイト列を、それぞれの情報の後に 16 進ダンプで出します (`dump(array('hexdump' => true))` と同じ)。
+
+```
+% php sample/webpdump.php -h -f tests/data/meta.webp
+FourCC:RIFF Size:84 Signature:WEBP
+             0  1  2  3  4  5  6  7   8  9  a  b  c  d  e  f  0123456789abcdef
+0x00000000  52 49 46 46 54 00 00 00  57 45 42 50              RIFFT   WEBP
+Header:VP8X TagSize:10
+    I(icc):1 L(alpha):0 E(exif):1 X(xmp):1 A(anim):0
+    image_width:16777216 image_height:1
+             0  1  2  3  4  5  6  7   8  9  a  b  c  d  e  f  0123456789abcdef
+0x00000000                                       56 50 38 58              VP8X
+0x00000010  0a 00 00 00 2c 00 00 00  ff ff ff 00 00 00            ,         
+Header:ICCP TagSize:5
+
+             0  1  2  3  4  5  6  7   8  9  a  b  c  d  e  f  0123456789abcdef
+0x00000010                                             49 43                IC
+0x00000020  43 50 05 00 00 00 69 63  63 30 31 00              CP    icc01 
+(略)
+```
+
+## 書き換えて書き出す
+
+`FileHeader` と `ChunkList` の値を書き換えて `build()` を呼ぶと、WebP のバイト列が返ります。RIFF の `Size` と各チャンクの大きさは書いた中身から計算し直します (`TagSize` の値は使いません)。下は Exif を取り除く例です (VP8X の `E` のフラグも下ろす)。
+
+```php
+require_once 'IO/WebP.php';
+
+$webp = new IO_WebP();
+$webp->parse(file_get_contents('tests/data/meta.webp'));
+foreach ($webp->ChunkList as $idx => $chunk) {
+    if ($chunk['Header'] === 'VP8X') {
+        $webp->ChunkList[$idx]['E'] = 0;            // Exif のフラグを下ろす
+    } else if ($chunk['Header'] === 'EXIF') {
+        unset($webp->ChunkList[$idx]);              // EXIF チャンクを取り除く
+    }
+}
+file_put_contents('output.webp', $webp->build());
+```
+
+```
+% php sample/webpdump.php -f output.webp
+FourCC:RIFF Size:72 Signature:WEBP
+Header:VP8X TagSize:10
+    I(icc):1 L(alpha):0 E(exif):0 X(xmp):1 A(anim):0
+    image_width:16777216 image_height:1
+Header:ICCP TagSize:5
+
+Header:VP8L TagSize:8
+ signature:0x2f image_width:16384 image_height:16384
+Header:XMP  TagSize:4
+
+Header:ABCD TagSize:0
+
+```
+
+チャンクの中身は元の入力 (`_webpdata` の `_offset` の位置) から写すので、新しく足せるのは値だけで中身が決まる VP8X だけです。何も変えずに書き出すと元と同じバイト列になります。`sample/webprebuild.php` はそれをするサンプルです (`-f -` で標準入力から読む)。
+
+```
+% php sample/webprebuild.php -f tests/data/anim.webp > out.webp
+% cmp tests/data/anim.webp out.webp && echo same
+same
+```

@@ -278,7 +278,7 @@ VP8L のビットは、バイトの下位ビットから順に読みます。こ
 | `gif2webp` / `img2webp` (libwebp) | アニメーションの WebP を作る |
 | `webpmux -info file.webp` (libwebp) | チャンクを追加・取り出し・削除する |
 | `xxd file.webp` | バイト列をそのまま見る |
-| `php sample/webpdump.php -f file.webp` | IO_WebP でチャンクを表示する |
+| `php sample/webpdump.php -f file.webp` | IO_WebP でチャンクを表示する (`-h` でバイト列も) |
 
 `webpinfo` は、IO_WebP の `TagSize` (中身の大きさ) ではなく、8 バイトのヘッダとパディングを含めた大きさ (`length`) を表示します。
 
@@ -298,7 +298,8 @@ Chunk VP8  at offset     48, length     54
 
 - RIFF ヘッダとチャンクの並びを読み、VP8, VP8L, VP8X, ALPH のヘッダの値を読みます。
 - ANMF の中のチャンクには入りません。ANIM, ICCP, EXIF, XMP は種類と大きさだけです。
-- 画像のデコードと、WebP の書き出しはしません。`RIFF` と `WEBP` のシグネチャを確かめません。
+- 読んだ値を書き換えて `build()` で WebP に書き出せます (大きさは計算し直し、中身の残りは元のまま)。
+- 画像のデコードはしません。`RIFF` と `WEBP` のシグネチャを確かめません。
 
 詳しくは [[設計|Design]] の「既知の制限」にあります。
 
