@@ -303,6 +303,24 @@ Chunk VP8  at offset     48, length     54
 
 詳しくは [[設計|Design]] の「既知の制限」にあります。
 
+## ANMF の原点は 2 画素刻み
+
+`anim.webp` のキャンバスは 100 × 80。第 2 フレームのヘッダで X、Y、幅、高さの 24 ビット値を読むと順に `5, 10, 49, 39`。原点は 2 倍、寸法は 1 を足して復元するので、左上は (10, 20)、寸法は 50 × 40。右端の画素は x=59、下端は y=59。矩形の原点は偶数座標に限られるが、寸法には奇数も使える。
+
+同じフレームの duration は 200 ms、flags は 3。描画時は矩形を上書きし、表示後はその矩形を ANIM の背景色で処理する。IO_WebP のテストは ANMF を一つのチャンクとして数える。ここで読んだ矩形と内側の VP8L は生成コード側の内訳。
+
+```mermaid
+flowchart TD
+A["ANMF の 24 bit LE 値"] --> B["X=5, Y=10"]
+A --> C["W=49, H=39"]
+B -->|倍にする| D["左上 10,20"]
+C -->|1 を足す| E["幅 50・高さ 40"]
+D --> F["100 × 80 の一部を更新"]
+E --> F
+```
+
+[テストデータ生成コード](https://github.com/yoya/IO_WebP/blob/master/tests/data/make.php) · [テストの期待値](https://github.com/yoya/IO_WebP/blob/master/tests/run.php)
+
 ## 仕様
 
 - [RFC 9649 WebP Image Format](https://www.rfc-editor.org/rfc/rfc9649) (2024 年)
