@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360" font-family="sans-serif" font-size="12">
+  <rect width="800" height="360" fill="#fff"/>
+  <text x="20" y="26" font-size="15" font-weight="bold" fill="#222">アニメーションの合成の手順 (RFC 9649 2.7.2)</text>
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+  <g stroke="#333" stroke-width="1">
+    <rect x="20" y="50" width="160" height="56" fill="#fde3c0"/>
+    <rect x="220" y="50" width="170" height="56" fill="#e3d6f5"/>
+    <rect x="430" y="50" width="160" height="56" fill="#cfe3ff"/>
+    <rect x="620" y="50" width="160" height="56" fill="#d6f0d0"/>
+    <rect x="620" y="150" width="160" height="56" fill="#f8d0d0"/>
+    <rect x="220" y="150" width="370" height="56" fill="#eeeeee"/>
+  </g>
+  <g fill="#222" text-anchor="middle">
+    <text x="100" y="74">キャンバスを作る</text><text x="100" y="94" font-size="11">VP8X の大きさ</text>
+    <text x="305" y="74">ループの初め</text><text x="305" y="94" font-size="11">背景色かアプリの色で塗る</text>
+    <text x="510" y="74">前のフレームの D</text><text x="510" y="94" font-size="11">1 なら矩形を背景色に</text>
+    <text x="700" y="74">ANMF を描く</text><text x="700" y="94" font-size="11">(2X, 2Y) に B の方法で</text>
+    <text x="700" y="174">表示時間だけ表示</text><text x="700" y="194" font-size="11">1 ms 単位</text>
+    <text x="405" y="174">次の ANMF へ。最後なら次のループ</text><text x="405" y="194" font-size="11">ループ回数 N (0 は無限)。全体で N 回の再生</text>
+  </g>
+  <g stroke="#333" stroke-width="1.2" fill="none">
+    <path d="M180,78 H218" marker-end="url(#a)"/>
+    <path d="M390,78 H428" marker-end="url(#a)"/>
+    <path d="M590,78 H618" marker-end="url(#a)"/>
+    <path d="M700,106 V148" marker-end="url(#a)"/>
+    <path d="M620,178 H592" marker-end="url(#a)"/>
+    <path d="M510,150 V108" marker-end="url(#a)"/>
+    <path d="M260,150 V108" marker-end="url(#a)"/>
+  </g>
+  <g fill="#555" font-size="11"><text x="516" y="136">次のフレーム</text><text x="266" y="136">次のループ</text></g>
+  <g fill="#333" font-size="12">
+    <text x="20" y="246">B (blend): 0 = アルファで重ねる (アルファの無いフレームは 255 とみなし、結果は上書きと同じ)、1 = 矩形を上書き</text>
+    <text x="20" y="268">D (dispose): 0 = そのまま、1 = フレームの矩形だけを ANIM の背景色で塗る (キャンバス全体ではない)</text>
+    <text x="20" y="290">最初のフレームの前の「前のフレームの D」は、背景色で塗る扱いから始まる (疑似コードの初期値)</text>
+    <text x="20" y="312">背景色はヒントで、ビューアは使わなくてもよい。GIF と違い、「前の状態に戻す」消し方は無い</text>
+  </g>
+</svg>

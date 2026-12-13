@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" width="800" height="380" font-family="sans-serif" font-size="12">
+  <rect width="800" height="380" fill="#fff"/>
+  <text x="20" y="26" font-size="15" font-weight="bold" fill="#222">WebP のチャンクの種類と入れ子 (RFC 9649)</text>
+  <g stroke="#333" stroke-width="1">
+    <rect x="20" y="44" width="760" height="300" fill="#f7f7f7"/>
+    <rect x="36" y="74" width="110" height="40" fill="#fde3c0"/>
+    <rect x="156" y="74" width="90" height="40" fill="#e3d6f5"/>
+    <rect x="256" y="74" width="90" height="40" fill="#e3d6f5"/>
+    <rect x="356" y="64" width="410" height="150" fill="#eef8ec"/>
+    <rect x="372" y="104" width="180" height="98" fill="#fff"/>
+    <rect x="384" y="134" width="70" height="30" fill="#cfe3ff"/>
+    <rect x="462" y="134" width="80" height="30" fill="#d6f0d0"/>
+    <rect x="566" y="104" width="186" height="98" fill="#fff"/>
+    <rect x="576" y="134" width="70" height="30" fill="#cfe3ff"/>
+    <rect x="652" y="134" width="90" height="30" fill="#d6f0d0"/>
+    <rect x="36" y="234" width="110" height="40" fill="#f8d0d0"/>
+    <rect x="156" y="234" width="110" height="40" fill="#f8d0d0"/>
+    <rect x="276" y="234" width="130" height="40" fill="#eeeeee"/>
+  </g>
+  <g fill="#222" font-family="monospace" text-anchor="middle">
+    <text x="91" y="99">VP8X</text>
+    <text x="201" y="99">ICCP</text>
+    <text x="301" y="99">ANIM</text>
+    <text x="419" y="154">ALPH</text>
+    <text x="502" y="154">VP8 </text>
+    <text x="611" y="154">ALPH</text>
+    <text x="697" y="154">VP8/VP8L</text>
+    <text x="91" y="259">EXIF</text>
+    <text x="211" y="259">XMP </text>
+    <text x="341" y="259">未知 (ABCD)</text>
+  </g>
+  <g fill="#222">
+    <text x="30" y="62" font-weight="bold">RIFF ... WEBP (拡張の形)</text>
+    <text x="366" y="84" font-weight="bold">画像データ</text>
+    <text x="382" y="124">静止画: 1 フレーム</text>
+    <text x="576" y="124">アニメ: ANMF × フレーム数</text>
+    <text x="382" y="190" font-size="11">ALPH は任意 (VP8L なら置かない)</text>
+    <text x="576" y="190" font-size="11">ANMF の中。末尾に未知も可</text>
+    <text x="36" y="226" font-weight="bold">順序の制約なし</text>
+    <text x="276" y="226" font-weight="bold">ファイルの最後</text>
+  </g>
+  <g fill="#555" font-size="11">
+    <text x="36" y="132">必須・先頭</text>
+    <text x="156" y="132">0〜1</text>
+    <text x="256" y="132">フラグ A なら必須</text>
+  </g>
+  <g fill="#333" font-size="12">
+    <text x="36" y="300">単純な形は RIFF ... WEBP の後に VP8 か VP8L が 1 つだけ。VP8X・ICCP・ANIM・画像データはこの順でなければならない</text>
+    <text x="36" y="322">廃止: FRGM (初期の実験的なフラグメント。libwebp の mux.h に欠番として名前だけ残る)</text>
+  </g>
+  <text x="20" y="366" fill="#555">IO_WebP が値に直すのは VP8X・ALPH・VP8・VP8L のヘッダだけ。ANMF の中には入らない</text>
+</svg>
